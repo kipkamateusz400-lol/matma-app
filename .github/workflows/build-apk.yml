@@ -27,3 +27,19 @@ jobs:
           tag_name: v1.${{ github.run_number }}
           name: Matma 1.${{ github.run_number }}
           files: Matma.apk
+  web:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Prepare site
+        run: |
+          mkdir site
+          cp app/src/main/assets/index.html site/
+          cp web/* site/
+          touch site/.nojekyll
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_dir: ./site
+          publish_branch: gh-pages
